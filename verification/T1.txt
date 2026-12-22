@@ -1,0 +1,28 @@
+Logisim-evolution 3.8.0 | State after N rising edges. PC and NEXT use decimal. Other data in hex.
+The final row is the first HALT observation. It does not count an extra edge.
+
+ N  PC  INSTR  CW  ZERO  RESULT  NEXT   R1  R2  R3   Current instruction
+ 0   0   4405  24    0      05     1    00  00  00   ADDI R1, R0, 5
+ 1   1   4C00  24    1      00     2    05  00  00   ADDI R3, R0, 0
+ 2   2   5106  09    0      05     3    05  00  00   BEQ R1, R0, 6
+ 3   3   0F40  04    0      05     4    05  00  00   ADD R3, R3, R1
+ 4   4   45FF  24    0      04     5    05  00  05   ADDI R1, R1, -1
+ 5   5   6002  02    1      00     2    04  00  05   J 2
+ 6   2   5106  09    0      04     3    04  00  05   BEQ R1, R0, 6
+ 7   3   0F40  04    0      09     4    04  00  05   ADD R3, R3, R1
+ 8   4   45FF  24    0      03     5    04  00  09   ADDI R1, R1, -1
+ 9   5   6002  02    1      00     2    03  00  09   J 2
+10   2   5106  09    0      03     3    03  00  09   BEQ R1, R0, 6
+11   3   0F40  04    0      0C     4    03  00  09   ADD R3, R3, R1
+12   4   45FF  24    0      02     5    03  00  0C   ADDI R1, R1, -1
+13   5   6002  02    1      00     2    02  00  0C   J 2
+14   2   5106  09    0      02     3    02  00  0C   BEQ R1, R0, 6
+15   3   0F40  04    0      0E     4    02  00  0C   ADD R3, R3, R1
+16   4   45FF  24    0      01     5    02  00  0E   ADDI R1, R1, -1
+17   5   6002  02    1      00     2    01  00  0E   J 2
+18   2   5106  09    0      01     3    01  00  0E   BEQ R1, R0, 6
+19   3   0F40  04    0      0F     4    01  00  0E   ADD R3, R3, R1
+20   4   45FF  24    1      00     5    01  00  0F   ADDI R1, R1, -1
+21   5   6002  02    1      00     2    00  00  0F   J 2
+22   2   5106  09    1      00     6    00  00  0F   BEQ R1, R0, 6
+23   6   7000  03    1      00     6    00  00  0F   HALT

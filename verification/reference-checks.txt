@@ -1,0 +1,6 @@
+PASS circuit ROM contents
+PASS T1: assembler, 24 trace states, final registers, HALT hold
+PASS T2: assembler, 33 trace states, final registers, HALT hold
+PASS T3: assembler, 6 trace states, final registers, HALT hold
+PASS T4: assembler, 10 trace states, final registers, HALT hold
+PASS model corner cases: R0, wraparound, underflow, PC wrap, reserved opcodes

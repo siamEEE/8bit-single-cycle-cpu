@@ -1,0 +1,14 @@
+Logisim-evolution 3.8.0 | State after N rising edges. PC and NEXT use decimal. Other data in hex.
+The final row is the first HALT observation. It does not count an extra edge.
+
+ N  PC  INSTR  CW  ZERO  RESULT  NEXT   R1  R2  R3   Current instruction
+ 0   0   440E  24    0      0E     1    00  00  00   ADDI R1, R0, 14
+ 1   1   4803  24    0      03     2    0E  00  00   ADDI R2, R0, 3
+ 2   2   1D80  0C    0      0B     3    0E  03  00   SUB R3, R1, R2
+ 3   3   534A  09    0      FD     4    0E  03  0B   BEQ R3, R1, 10
+ 4   4   0F80  04    0      0E     5    0E  03  0B   ADD R3, R3, R2
+ 5   5   5347  09    1      00     7    0E  03  0E   BEQ R3, R1, 7
+ 6   7   2980  14    0      02     8    0E  03  0E   AND R2, R1, R2
+ 7   8   3AC0  1C    0      0E     9    0E  02  0E   OR R2, R2, R3
+ 8   9   600B  02    1      00    11    0E  0E  0E   J 11
+ 9  11   7000  03    1      00    11    0E  0E  0E   HALT

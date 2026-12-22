@@ -1,0 +1,4 @@
+PASS T1: x0=00 x1=00 x2=00 x3=0F | RV32I cycles=36
+PASS T2: x0=00 x1=06 x2=00 x3=2A | RV32I cycles=48
+PASS T3: x0=00 x1=2D x2=0F x3=2D | RV32I cycles=8
+PASS T4: x0=00 x1=0E x2=0E x3=0E | RV32I cycles=13
