@@ -8,26 +8,7 @@ There is **one CPU implementation**. Ripes is used only for an architectural com
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    PC[6-bit PC] --> IMEM[64 × 16 IMEM]
-    IMEM --> Decode[Instruction fields]
-    Decode -->|Opcode| CTRL[Control ROM 16 × 6]
-    Decode -->|rs1, rs2, rd| RF[Register file R0–R3]
-    RF -->|A| ALU[8-bit ALU]
-    RF -->|B| MUX[ALU source MUX]
-    Decode -->|IMM| MUX
-    MUX --> ALU
-    CTRL -->|ALUSrc| MUX
-    CTRL -->|ALUOp| ALU
-    CTRL -->|RegWrite| RF
-    ALU -->|Write-back| RF
-    ALU -->|ZERO| NEXT[Next-PC selection]
-    Decode -->|TGT| NEXT
-    CTRL -->|PCMode| NEXT
-    PC -->|PC and PC+1| NEXT
-    NEXT --> PC
-```
+![Single-cycle CPU architecture and next-PC modes](docs/cpu-architecture.svg)
 
 
 | Component | Design |
